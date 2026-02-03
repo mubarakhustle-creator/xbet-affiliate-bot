@@ -33,7 +33,17 @@ async def start_handler(message: Message):
             [InlineKeyboardButton(text="Confirm Deposit", callback_data="deposit")]
         ]
     )
-    await message.answer("🔥 Welcome to the 1xBet VIP Access Bot! Choose an option below:", reply_markup=keyboard)
+
+    vip_message = (
+        "💎 Welcome to the Exclusive VIP Club!\n\n"
+        "To gain full access to *premium predictions*, *private tips*, and *winning strategies*,\n"
+        "please register with our official 1xBet link below.\n\n"
+        "Your VIP access begins *after registration and first deposit confirmation*.\n\n"
+        "👇 Select an option to continue:"
+    )
+
+    await message.answer(vip_message, reply_markup=keyboard)
+
 
 @dp.callback_query(lambda c: c.data == "register")
 async def register_user(callback: CallbackQuery):
